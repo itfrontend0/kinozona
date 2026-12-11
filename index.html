@@ -8,7 +8,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0d1b2e;--card:#172a44;--text:#f2f6ff;--muted:#93a7c6;--accent:#ffc94d}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--text);font:15px system-ui,sans-serif;padding:env(safe-area-inset-top) 0 24px}
+body{background:var(--bg);color:var(--text);font:15px system-ui,sans-serif;padding:calc(var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px)) 0 24px}
 main{max-width:960px;margin:auto;padding:16px}
 h1{font-size:26px;color:var(--accent)}
 h2{font-size:18px;margin:20px 0 12px}
@@ -86,6 +86,8 @@ const films = [
 const tg = window.Telegram?.WebApp;
 tg?.ready();
 tg?.expand();
+// To‘liq ekran (Telegramning yangi versiyalarida)
+if (tg?.initData && tg.isVersionAtLeast("8.0")) tg.requestFullscreen();
 
 let genre = "Hammasi";
 const $ = id => document.getElementById(id);
@@ -124,7 +126,7 @@ $("q").oninput = show;
 show();
 
 // O‘z Telegram username'ingizni yozing (@ belgisisiz)
-const ADMIN = "USERNAME";
+const ADMIN = "asa_377";
 function route() {
   const page = ["privacy", "rights", "about", "contact"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   ["home", "privacy", "rights", "about", "contact"].forEach(id => $(id).hidden = id !== page);
