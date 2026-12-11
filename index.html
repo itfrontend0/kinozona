@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KinoZona</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0d1b2e;--card:#172a44;--text:#f2f6ff;--muted:#93a7c6;--accent:#ffc94d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:15px system-ui,sans-serif;padding:env(safe-area-inset-top) 0 24px}
+main{max-width:960px;margin:auto;padding:16px}
+h1{font-size:26px;color:var(--accent)}
+h2{font-size:18px;margin:20px 0 12px}
+input{width:100%;margin:12px 0;padding:13px 16px;border-radius:12px;border:1px solid #2c456b;background:var(--card);color:var(--text);font:inherit}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+button{font:inherit;cursor:pointer;border:0;color:var(--text)}
+.chips button{background:var(--card);padding:9px 16px;border-radius:99px;white-space:nowrap}
+.chips button.on{background:var(--accent);color:#10203a;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.film{background:none;text-align:left;padding:0}
+.poster{aspect-ratio:2/3;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:6px}
+small{display:block;color:var(--muted)}
+.page{line-height:1.6}.page h2{color:var(--accent)}.page ul{padding-left:20px}
+.page label{display:block;margin-top:12px;color:var(--muted)}.page input{margin:4px 0}
+textarea{width:100%;min-height:100px;padding:13px 16px;border-radius:12px;border:1px solid #2c456b;background:var(--card);color:var(--text);font:inherit}
+.main-btn{background:var(--accent);color:#10203a;font-weight:700;padding:12px 22px;border-radius:99px;margin-top:12px}
+footer{margin-top:40px;border-top:1px solid #2c456b;padding-top:16px;color:var(--muted);font-size:13px;line-height:1.6}
+footer nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}footer p{margin-top:8px}
+footer a{color:var(--text);text-decoration:none;background:var(--card);border:1px solid #2c456b;border-radius:12px;padding:8px 14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>🎬 KinoZona</h1>
+  <div id="home">
+  <input id="q" type="search" placeholder="Kino nomi yoki kodi" aria-label="Qidiruv">
+  <div class="chips" id="chips"></div>
+  <h2 id="catalog">Kinolar</h2>
+  <div class="grid" id="grid"></div>
+  <p id="empty" hidden>Hech narsa topilmadi. Boshqa nom yoki kod yozib ko‘ring.</p>
+  </div>
+  <section class="page" id="privacy" hidden>
+    <h2>Maxfiylik siyosati</h2>
+    <p>KinoZona hozircha sizning shaxsiy ma’lumotlaringizni serverda saqlamaydi. Qidiruv qurilmangizning o‘zida ishlaydi.</p>
+    <p>Sayt joylashgan hosting xizmati IP manzil kabi texnik ma’lumotlarni qayd etishi mumkin.</p>
+    <p>Murojaat yuborsangiz, yozgan ma’lumotlaringiz Telegram orqali adminga boradi va faqat javob berish uchun ishlatiladi. Ularni o‘chirishni shu admindan so‘rashingiz mumkin.</p>
+  </section>
+  <section class="page" id="rights" hidden>
+    <h2>Huquq egalari uchun</h2>
+    <p>Katalogdagi kino sizga tegishli bo‘lib, ruxsatingizsiz joylangan bo‘lsa, bizga xabar bering. Tekshirib, katalogdan olib tashlaymiz.</p>
+    <form id="form">
+      <label>Ismingiz yoki tashkilot<input name="who" required></label>
+      <label>Aloqa uchun email yoki Telegram<input name="contact" required></label>
+      <label>Kino nomi yoki kodi<input name="film" required></label>
+      <label>Huquqingizni tasdiqlovchi ma’lumot<textarea name="text" required></textarea></label>
+      <button class="main-btn">Telegram’da yuborish</button>
+    </form>
+  </section>
+  <section class="page" id="about" hidden>
+    <h2>Biz haqimizda</h2>
+    <p>KinoZona kinoni nomi, kodi yoki janri bo‘yicha tez topishga yordam beradigan katalog. Hozir sinov bosqichida va namuna kinolar bilan ishlayapti.</p>
+  </section>
+  <section class="page" id="contact" hidden>
+    <h2>Murojaat</h2>
+    <p>Taklif, savol yoki xatolik haqida adminga yozing.</p>
+    <button class="main-btn" id="write">Telegram’da yozish</button>
+  </section>
+  <footer>
+    <nav><a href="#">Bosh sahifa</a><a href="#catalog">Katalog</a><a href="#about">Biz haqimizda</a><a href="#rights">Huquq egalari uchun</a><a href="#privacy">Maxfiylik siyosati</a><a href="#contact">Murojaat</a></nav>
+    <p>Filmlarga oid huquqlar ularning mualliflari va huquq egalariga tegishli. Huquq egasi murojaat qilsa, film tekshirilib, katalogdan olib tashlanadi.</p>
+    <p>© 2026 KinoZona</p>
+  </footer>
+</main>
+<script>
+// Namuna kinolar. Keyin bu ro‘yxat bazadan keladi.
+const films = [
+  {code:101, name:"Tog‘ qo‘riqchisi", genre:"Jangari", icon:"⛰️", color:"#2f6f5e"},
+  {code:102, name:"Oxirgi bekat", genre:"Drama", icon:"🚉", color:"#6a4c93"},
+  {code:103, name:"Qorbobo sirri", genre:"Komediya", icon:"🎅", color:"#a83246"},
+  {code:104, name:"Yulduzlar sari", genre:"Fantastik", icon:"🚀", color:"#27548a"},
+  {code:105, name:"Eski hovli", genre:"Drama", icon:"🏡", color:"#8a5a27"},
+  {code:106, name:"Tungi quvish", genre:"Jangari", icon:"🚗", color:"#3d405b"}
+];
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+let genre = "Hammasi";
+const $ = id => document.getElementById(id);
+
+["Hammasi", ...new Set(films.map(f => f.genre))].forEach(g => {
+  const b = document.createElement("button");
+  b.textContent = g;
+  if (g === genre) b.className = "on";
+  b.onclick = () => {
+    genre = g;
+    [...$("chips").children].forEach(x => x.className = x === b ? "on" : "");
+    show();
+  };
+  $("chips").append(b);
+});
+
+function show() {
+  const q = $("q").value.trim().toLowerCase();
+  const list = films.filter(f =>
+    (genre === "Hammasi" || f.genre === genre) &&
+    (f.name.toLowerCase().includes(q) || String(f.code).includes(q)));
+  $("grid").innerHTML = "";
+  list.forEach(f => {
+    const b = document.createElement("button");
+    b.className = "film";
+    b.innerHTML = `<div class="poster" style="background:${f.color}">${f.icon}</div>${f.name}<small>${f.genre}, kod: ${f.code}</small>`;
+    b.onclick = () => {
+      const msg = `${f.name} (kod: ${f.code}). Video tez orada qo‘shiladi.`;
+      tg?.initData ? tg.showAlert(msg) : alert(msg);
+    };
+    $("grid").append(b);
+  });
+  $("empty").hidden = list.length > 0;
+}
+$("q").oninput = show;
+show();
+
+// O‘z Telegram username'ingizni yozing (@ belgisisiz)
+const ADMIN = "USERNAME";
+function route() {
+  const page = ["privacy", "rights", "about", "contact"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  ["home", "privacy", "rights", "about", "contact"].forEach(id => $(id).hidden = id !== page);
+  location.hash === "#catalog" ? $("catalog").scrollIntoView() : scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+route();
+$("write").onclick = () => {
+  const url = `https://t.me/${ADMIN}`;
+  tg?.initData ? tg.openTelegramLink(url) : open(url);
+};
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const msg = `Huquq egasi murojaati\nKim: ${d.get("who")}\nAloqa: ${d.get("contact")}\nKino: ${d.get("film")}\n${d.get("text")}`;
+  const url = `https://t.me/${ADMIN}?text=${encodeURIComponent(msg)}`;
+  tg?.initData ? tg.openTelegramLink(url) : open(url);
+};
+</script>
+</body>
+</html>
