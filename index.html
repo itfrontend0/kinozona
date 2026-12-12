@@ -2,149 +2,339 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>KinoZona</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#0d1b2e;--card:#172a44;--text:#f2f6ff;--muted:#93a7c6;--accent:#ffc94d}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--text);font:15px system-ui,sans-serif;padding:calc(var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px)) 0 24px}
-main{max-width:960px;margin:auto;padding:16px}
-h1{font-size:26px;color:var(--accent)}
-h2{font-size:18px;margin:20px 0 12px}
-input{width:100%;margin:12px 0;padding:13px 16px;border-radius:12px;border:1px solid #2c456b;background:var(--card);color:var(--text);font:inherit}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-button{font:inherit;cursor:pointer;border:0;color:var(--text)}
-.chips button{background:var(--card);padding:9px 16px;border-radius:99px;white-space:nowrap}
-.chips button.on{background:var(--accent);color:#10203a;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
-.film{background:none;text-align:left;padding:0}
-.poster{aspect-ratio:2/3;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:6px}
-small{display:block;color:var(--muted)}
-.page{line-height:1.6}.page h2{color:var(--accent)}.page ul{padding-left:20px}
-.page label{display:block;margin-top:12px;color:var(--muted)}.page input{margin:4px 0}
-textarea{width:100%;min-height:100px;padding:13px 16px;border-radius:12px;border:1px solid #2c456b;background:var(--card);color:var(--text);font:inherit}
-.main-btn{background:var(--accent);color:#10203a;font-weight:700;padding:12px 22px;border-radius:99px;margin-top:12px}
-footer{margin-top:40px;border-top:1px solid #2c456b;padding-top:16px;color:var(--muted);font-size:13px;line-height:1.6}
-footer nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}footer p{margin-top:8px}
-footer a{color:var(--text);text-decoration:none;background:var(--card);border:1px solid #2c456b;border-radius:12px;padding:8px 14px}
+:root{
+  --bg:#07090f;--card:#121623;--line:#ffffff17;--text:#f4f5f8;--mute:#9aa1b5;--red:#f0263c;--gold:#ffd15c;
+  --top:calc(var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px));
+  --bot:var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom,0px));
+  --pad:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(80px + var(--bot));overflow-x:hidden}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
+
+header{position:fixed;inset:0 0 auto;z-index:20;padding:calc(var(--top) + 10px) var(--pad) 12px;display:flex;align-items:center;gap:24px;background:linear-gradient(#07090fee,#07090f00);transition:background .25s}
+header.solid{background:#07090ff2;box-shadow:0 1px 0 var(--line)}
+.logo{font-weight:900;font-size:21px;white-space:nowrap;letter-spacing:-.5px}
+.logo b{color:var(--red)}
+nav{display:flex;gap:4px}
+nav button{padding:8px 14px;border-radius:99px;color:var(--mute);font-weight:600}
+nav button.on{color:#fff;background:#ffffff1a}
+.search{margin-left:auto;flex:0 1 340px;min-width:0;background:#ffffff14;border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-size:16px}
+
+.hero{position:relative;height:min(78vh,720px);min-height:460px;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center 20%;animation:zoom 9s ease-out both}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 2%,#07090f66 40%,transparent 70%),linear-gradient(90deg,#07090fdd,transparent 65%)}
+@keyframes zoom{from{transform:scale(1.12);opacity:.3}to{transform:scale(1);opacity:1}}
+.info{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:52px;max-width:560px}
+.tag{color:var(--gold);font-weight:800;font-size:13px}
+.info h1{font-size:clamp(32px,6vw,64px);line-height:1.03;letter-spacing:-1.5px;margin:8px 0 12px}
+.info p{color:#d4d7e2;margin-bottom:18px}
+.btns{display:flex;gap:10px}
+.btn{padding:13px 24px;border-radius:12px;font-weight:700;background:#ffffff26;backdrop-filter:blur(8px)}
+.btn.red{background:var(--red)}
+.btn:active,.card:active{transform:scale(.96)}
+.dots{position:absolute;z-index:3;bottom:22px;left:var(--pad);display:flex;gap:6px}
+.dots button{width:8px;height:5px;border-radius:9px;background:#ffffff50;transition:width .3s}
+.dots button.on{width:26px;background:var(--red)}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px var(--pad);scrollbar-width:none}
+.chips button{flex:none;padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.chips button.on{background:var(--text);color:var(--bg)}
+section{margin-top:28px}
+.head{display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad);margin-bottom:8px}
+h2{font-size:clamp(18px,2.2vw,23px)}
+.head button{color:var(--gold);font-weight:700;font-size:14px}
+.row{display:flex;gap:12px;overflow-x:auto;padding:6px var(--pad);scroll-snap-type:x proximity;scroll-padding:0 var(--pad);scrollbar-width:none}
+.row .card{flex:0 0 clamp(128px,15vw,200px);scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(100px,14vw,180px),1fr));gap:16px 12px;padding:14px var(--pad)}
+.card{text-align:left;min-width:0;transition:transform .2s}
+@media(hover:hover){.card:hover{transform:translateY(-6px) scale(1.03)}}
+.poster{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background-size:cover;background-position:center;border:1px solid var(--line);display:flex;align-items:flex-end;padding:12px;font-weight:900;font-size:18px;line-height:1.1;text-shadow:0 2px 8px #000}
+.badge{position:absolute;top:8px;left:8px;background:#000b;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;text-shadow:none}
+.card strong,.card small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card strong{font-size:14px;margin-top:8px}
+.card small{color:var(--mute);font-size:12px}
+
+.page{padding-top:calc(var(--top) + 76px)}
+.page h2{padding:0 var(--pad) 8px}
+.empty{padding:40px var(--pad);text-align:center;color:var(--mute);grid-column:1/-1}
+
+.tabs{position:fixed;inset:auto 0 0;z-index:20;display:none;justify-content:space-around;padding:8px 8px calc(8px + var(--bot));background:#0b0e17;border-top:1px solid var(--line)}
+.tabs button{flex:1;color:var(--mute);font-size:12px;font-weight:600}
+.tabs i{display:block;font-style:normal;font-size:20px}
+.tabs button.on{color:#fff}
+
+.modal{position:fixed;inset:0;z-index:30;background:#000c;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:min(720px,100%);max-height:calc(100% - var(--top) - 12px);overflow:auto;background:var(--card);border-radius:22px 22px 0 0;animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.cover{height:min(46vh,400px);background-size:cover;background-position:center 20%;position:relative}
+.close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:#000a;font-size:22px}
+.body{padding:20px 20px calc(24px + var(--bot))}
+.body h3{font-size:26px;line-height:1.15;margin-bottom:6px}
+.body p{color:var(--mute);margin-bottom:18px}
+
+.top .card{flex:0 0 clamp(170px,19vw,260px);display:grid;grid-template-columns:34% 66%;align-content:start;align-items:end}
+.top .num{font-size:clamp(90px,10vw,140px);font-weight:900;line-height:.8;text-align:right;margin-right:-8px;color:var(--bg);-webkit-text-stroke:3px #7b8197;letter-spacing:-12px;margin-bottom:6px}
+.top .card strong,.top .card small{grid-column:2}
+.top .poster{font-size:15px}
+.filters{display:flex;gap:8px;padding:8px var(--pad);flex-wrap:wrap}
+.filters select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:32px var(--pad) 0;padding:24px;border-radius:18px;background:linear-gradient(120deg,#7a0f22,#123a2c);border:1px solid var(--line)}
+.text{max-width:760px;padding:0 var(--pad)}
+.text h3{margin:22px 0 6px;font-size:17px}
+.text p,.text li{color:#c3c8d8;margin-bottom:8px}
+.text ul{padding-left:20px}
+.text textarea,.text select{width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px;margin-bottom:10px}
+footer{margin-top:48px;padding:28px var(--pad) 12px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer div{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0}
+footer button{color:#d4d7e2;font-size:14px}
+.rate{position:absolute;top:8px;right:8px;background:#f5c518;color:#000;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:800;text-shadow:none}
+.imdb{background:#f5c518;color:#000;border-radius:5px;padding:1px 7px;font-weight:800}
+.snow{position:fixed;top:-20px;z-index:15;pointer-events:none;color:#fff7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
+@media(max-width:760px){
+  nav{display:none}.tabs{display:flex}header{gap:12px}.logo{font-size:18px}
+}
+@media(min-width:761px){body{padding-bottom:40px}.modal{align-items:center}.sheet{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.snow{display:none}}
 </style>
 </head>
 <body>
-<main>
-  <h1>🎬 KinoZona</h1>
-  <div id="home">
-  <input id="q" type="search" placeholder="Kino nomi yoki kodi" aria-label="Qidiruv">
-  <div class="chips" id="chips"></div>
-  <h2 id="catalog">Kinolar</h2>
-  <div class="grid" id="grid"></div>
-  <p id="empty" hidden>Hech narsa topilmadi. Boshqa nom yoki kod yozib ko‘ring.</p>
-  </div>
-  <section class="page" id="privacy" hidden>
-    <h2>Maxfiylik siyosati</h2>
-    <p>KinoZona hozircha sizning shaxsiy ma’lumotlaringizni serverda saqlamaydi. Qidiruv qurilmangizning o‘zida ishlaydi.</p>
-    <p>Sayt joylashgan hosting xizmati IP manzil kabi texnik ma’lumotlarni qayd etishi mumkin.</p>
-    <p>Murojaat yuborsangiz, yozgan ma’lumotlaringiz Telegram orqali adminga boradi va faqat javob berish uchun ishlatiladi. Ularni o‘chirishni shu admindan so‘rashingiz mumkin.</p>
-  </section>
-  <section class="page" id="rights" hidden>
-    <h2>Huquq egalari uchun</h2>
-    <p>Katalogdagi kino sizga tegishli bo‘lib, ruxsatingizsiz joylangan bo‘lsa, bizga xabar bering. Tekshirib, katalogdan olib tashlaymiz.</p>
-    <form id="form">
-      <label>Ismingiz yoki tashkilot<input name="who" required></label>
-      <label>Aloqa uchun email yoki Telegram<input name="contact" required></label>
-      <label>Kino nomi yoki kodi<input name="film" required></label>
-      <label>Huquqingizni tasdiqlovchi ma’lumot<textarea name="text" required></textarea></label>
-      <button class="main-btn">Telegram’da yuborish</button>
-    </form>
-  </section>
-  <section class="page" id="about" hidden>
-    <h2>Biz haqimizda</h2>
-    <p>KinoZona kinoni nomi, kodi yoki janri bo‘yicha tez topishga yordam beradigan katalog. Hozir sinov bosqichida va namuna kinolar bilan ishlayapti.</p>
-  </section>
-  <section class="page" id="contact" hidden>
-    <h2>Murojaat</h2>
-    <p>Taklif, savol yoki xatolik haqida adminga yozing.</p>
-    <button class="main-btn" id="write">Telegram’da yozish</button>
-  </section>
-  <footer>
-    <nav><a href="#">Bosh sahifa</a><a href="#catalog">Katalog</a><a href="#about">Biz haqimizda</a><a href="#rights">Huquq egalari uchun</a><a href="#privacy">Maxfiylik siyosati</a><a href="#contact">Murojaat</a></nav>
-    <p>Filmlarga oid huquqlar ularning mualliflari va huquq egalariga tegishli. Huquq egasi murojaat qilsa, film tekshirilib, katalogdan olib tashlanadi.</p>
-    <p>© 2026 KinoZona</p>
-  </footer>
+
+<header>
+  <div class="logo">🎅 Kino<b>Zona</b></div>
+  <nav></nav>
+  <input class="search" type="search" placeholder="Kino nomi yoki kodi" aria-label="Qidiruv">
+</header>
+
+<main id="home">
+  <div class="hero"></div>
+  <div class="chips" id="homeChips"></div>
+  <div id="rows"></div>
+  <div class="banner"><div><h2>Nima ko‘rishni bilmayapsizmi?</h2><p>Tasodifiy kino tanlab beramiz.</p></div><button class="btn red" data-random>🎲 Tasodifiy kino</button></div>
 </main>
+<main id="list" class="page" hidden>
+  <h2></h2>
+  <div class="chips" id="listChips"></div>
+  <div class="filters"></div>
+  <div class="grid"></div>
+</main>
+<main id="info" class="page" hidden></main>
+<footer></footer>
+
+<div class="tabs"></div>
+<div class="modal" hidden><div class="sheet" role="dialog" aria-modal="true"></div></div>
+
 <script>
-// Namuna kinolar. Keyin bu ro‘yxat bazadan keladi.
-const films = [
-  {code:101, name:"Tog‘ qo‘riqchisi", genre:"Jangari", icon:"⛰️", color:"#2f6f5e"},
-  {code:102, name:"Oxirgi bekat", genre:"Drama", icon:"🚉", color:"#6a4c93"},
-  {code:103, name:"Qorbobo sirri", genre:"Komediya", icon:"🎅", color:"#a83246"},
-  {code:104, name:"Yulduzlar sari", genre:"Fantastik", icon:"🚀", color:"#27548a"},
-  {code:105, name:"Eski hovli", genre:"Drama", icon:"🏡", color:"#8a5a27"},
-  {code:106, name:"Tungi quvish", genre:"Jangari", icon:"🚗", color:"#3d405b"}
-];
+/* ====== SOZLAMALAR ====== */
+const BOT = "SIZNING_BOTINGIZ";  // KinoZona botining aniq username'i, @ belgisisiz ("bot" bilan tugaydi)
+const CONTACT = "ADMIN_USERNAME"; // murojaatlar keladigan Telegram username, @ belgisisiz
+const API_BASE = "";             // GitHub Pages'da: bot serveri manzili, masalan "https://api.kinozona.uz/". Bot serverida bo'sh qoladi.
+const API = location.protocol.startsWith("http") ? API_BASE + "api/movies" : "";
+
+/* ====== NAMUNA MA'LUMOT ======
+   API ham shu ko'rinishda massiv qaytarsin:
+   {code,title,year,genre,cats:[],poster:"rasm URL",serial:false,desc:"",views:0,imdb:7.4,age:"16+"} */
+let movies = [
+  ["101","Sevgining ellik ifori",2015,"Drama",["Ommabop"]],
+  ["102","Sen bilan uchrashguncha",2016,"Melodrama",["Ommabop","Online"]],
+  ["103","Eng yaxshi jangchilar olami",2026,"Jangari",["Yangi"]],
+  ["104","Derrining hikoyasi",2026,"Qo‘rqinchli",["Yangi","Seriallar"]],
+  ["105","So‘nggi kecha",2026,"Drama",["Yangi","Turk","Ommabop"]],
+  ["106","Jannat",2026,"Jangari",["Yangi","Hind"]],
+  ["107","Sirli arvoh",2019,"Qo‘rqinchli",["Hind"]]
+].map(([code,title,year,genre,cats])=>({code,title,year,genre,cats,serial:cats.includes("Seriallar")}));
+
+const CATS = ["Ommabop","Yangi","Seriallar","O‘zbek","Hind","Turk","Koreya","Online","Yangi yil"];
+const PAGES = [["home","🏠","Bosh sahifa"],["catalog","🎬","Katalog"],["saved","❤️","Saqlanganlar"]];
+
 const tg = window.Telegram?.WebApp;
-tg?.ready();
-tg?.expand();
-// To‘liq ekran (Telegramning yangi versiyalarida)
-if (tg?.initData && tg.isVersionAtLeast("8.0")) tg.requestFullscreen();
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#"+c.charCodeAt(0)+";");
+let sort="", recent=[], genre="", year="", doc="", page="home", cat="", slide=0, timer, opened=null, saved=[];
+const load = k => { try{ return JSON.parse(localStorage.getItem(k)) || [] }catch{ return [] } };
+const store = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)) }catch{} };
+saved = load("saved"); recent = load("recent");
 
-let genre = "Hammasi";
-const $ = id => document.getElementById(id);
+const DOCS = {
+about:["Biz haqimizda",`<p>KinoZona: kino va seriallarni nomi yoki kodi bo‘yicha topib, Telegram bot orqali ochish uchun mini ilova.</p>`],
+faq:["Ko‘p so‘raladigan savollar",`<h3>Kinoni qanday ko‘raman?</h3><p>Kinoni tanlang va «Ko‘rish»ni bosing. Bot ochiladi.</p><h3>Kod nima?</h3><p>Har bir kinoning raqami. Qidiruvga yozsangiz, o‘sha kino chiqadi.</p><h3>Saqlanganlar qayerda turadi?</h3><p>Faqat shu qurilmada. Ilova ma’lumotlari tozalansa, o‘chib ketadi.</p>`],
+privacy:["Maxfiylik siyosati",`<p>Oxirgi yangilanish: 2026-yil 11-dekabr.</p>
+<h3>Qanday ma’lumot olinadi</h3><ul><li>Bot bilan yozishganda Telegram bizga ID raqamingiz, ismingiz, username’ingiz va yuborgan xabaringizni ko‘rsatadi.</li><li>Saqlangan va oxirgi ochilgan kinolar faqat qurilmangizda turadi.</li><li>Telefon raqami, parol va to‘lov ma’lumotlari so‘ralmaydi.</li></ul>
+<h3>Nima uchun ishlatiladi</h3><p>Siz tanlagan kinoni yuborish va murojaatingizga javob berish uchun.</p>
+<h3>Uchinchi tomonlar</h3><p>Ilova Telegram ichida ishlaydi, shuning uchun Telegram’ning maxfiylik siyosati ham amal qiladi. Hosting xizmati texnik jurnal (IP manzil, vaqt) yuritishi mumkin.</p>
+<h3>Huquqlaringiz</h3><p>Ma’lumotlaringizni o‘chirishni «Murojaat» bo‘limi orqali so‘rashingiz mumkin.</p>`],
+copyright:["Mualliflik huquqi",`<p>Filmlar, posterlar, nomlar va savdo belgilari o‘z egalariga tegishli.</p><p>Biz mualliflik huquqini hurmat qilamiz. Asaringiz ruxsatsiz joylangan deb hisoblasangiz, «Murojaat» bo‘limida «Mualliflik huquqi» mavzusini tanlab, quyidagilarni yuboring:</p><ul><li>ismingiz yoki tashkilot nomi va aloqa ma’lumoti;</li><li>asar nomi va unga huquqingizni tasdiqlovchi hujjat;</li><li>kinoning KinoZona’dagi kodi;</li><li>ma’lumotlar to‘g‘riligi haqida tasdig‘ingiz.</li></ul><p>Asosli murojaatdan so‘ng material olib tashlanadi.</p>`],
+rules:["Foydalanish qoidalari",`<ul><li>Ilovadan faqat shaxsiy maqsadda foydalaning.</li><li>Materiallarni ko‘chirib tarqatish yoki sotish mumkin emas.</li><li>Botga spam yuborish va uning ishiga xalaqit berish taqiqlanadi.</li><li>Ayrim kinolarda yosh cheklovi bor. 16 yoshga to‘lmaganlar ota-onasi ruxsati bilan foydalansin.</li><li>Qoidalar yangilanishi mumkin.</li></ul>`],
+contact:["Murojaat",`<p>Mavzuni tanlang va xabaringizni yozing. Telegram’da tayyor matn ochiladi, uni yuborish kifoya.</p>
+<select id="topic" aria-label="Mavzu"><option>Taklif</option><option>Kino so‘rash</option><option>Xatolik</option><option>Mualliflik huquqi</option><option>Reklama</option></select>
+<textarea id="msg" rows="5" aria-label="Xabar" placeholder="Xabaringiz"></textarea><button class="btn red" data-send>Yuborish</button>`]
+};
 
-["Hammasi", ...new Set(films.map(f => f.genre))].forEach(g => {
-  const b = document.createElement("button");
-  b.textContent = g;
-  if (g === genre) b.className = "on";
-  b.onclick = () => {
-    genre = g;
-    [...$("chips").children].forEach(x => x.className = x === b ? "on" : "");
-    show();
-  };
-  $("chips").append(b);
+function back(){ opened ? closeModal() : go("home") }
+function syncBack(){ if(tg?.isVersionAtLeast("6.1")) tg.BackButton[opened||page!=="home"?"show":"hide"]() }
+function go(p,c=""){ page=p; cat=c; genre=year=""; $(".search").value=""; render(); scrollTo(0,0) }
+function tgLink(url){ tg?.initData ? tg.openTelegramLink(url) : window.open(url) }
+
+/* ====== TO'LIQ EKRAN ====== */
+if(tg){
+  tg.ready();
+  tg.expand();
+  if(tg.isVersionAtLeast("6.1")){
+    tg.setHeaderColor("#07090f"); tg.setBackgroundColor("#07090f");
+    tg.BackButton.onClick(()=>back());
+  }
+  if(tg.isVersionAtLeast("7.7")) tg.disableVerticalSwipes();
+  if(tg.isVersionAtLeast("8.0") && tg.platform!=="unknown") tg.requestFullscreen();
+}
+
+function art(m){
+  if(m.poster) return `background-image:url("${encodeURI(/^https?:/.test(m.poster)?m.poster:API_BASE+m.poster)}")`;
+  const h = (Number(m.code)*67 || m.title.length*31) % 360;
+  return `background-image:linear-gradient(155deg,hsl(${h} 65% 42%),hsl(${(h+60)%360} 55% 12%))`;
+}
+const style = m => esc(art(m));
+const card = m => `<button class="card" data-open="${esc(m.code)}">
+  <div class="poster" style="${style(m)}">${m.serial?'<span class="badge">Serial</span>':''}${m.imdb?`<span class="rate">★ ${esc(m.imdb)}</span>`:''}${m.poster?'':esc(m.title)}</div>
+  <strong>${esc(m.title)}</strong><small>${esc(m.year)} · ${esc(m.genre)}</small></button>`;
+const rating = m => (m.imdb?` <span class="imdb">IMDb ${esc(m.imdb)}</span>`:"") + (m.age?` · ${esc(m.age)}`:"");
+const find = code => movies.find(m=>String(m.code)===String(code));
+
+function hero(){
+  const top = movies.slice(0,5), m = top[slide % top.length];
+  $(".hero").hidden = !m;
+  if(!m) return;
+  $(".hero").innerHTML = `<div class="bg" style="${style(m)}"></div>
+    <div class="info"><div class="tag">KINO · ${esc(m.year)}</div><h1>${esc(m.title)}</h1><p>${esc(m.genre)}${rating(m)}</p>
+      <div class="btns"><button class="btn red" data-watch="${esc(m.code)}">▶ Ko‘rish</button>
+      <button class="btn" data-open="${esc(m.code)}">Batafsil</button></div></div>
+    <div class="dots">${top.map((_,i)=>`<button data-slide="${i}" aria-label="${i+1}-slayd" class="${i===slide%top.length?'on':''}"></button>`).join("")}</div>`;
+}
+function autoplay(){
+  clearInterval(timer);
+  timer = setInterval(()=>{ if(page==="home" && !opened && !$(".search").value){ slide++; hero() } },6000);
+}
+
+function render(){
+  const q = $(".search").value.trim().toLowerCase();
+  const home = page==="home" && !q;
+  const info = page==="info" && !q;
+  $("#home").hidden = !home; $("#info").hidden = !info; $("#list").hidden = home || info;
+  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("on",b.dataset.page===page));
+  syncBack();
+  if(info){ const [t,html]=DOCS[doc]; $("#info").innerHTML=`<div class="text"><h2 style="padding:0">${t}</h2>${html}</div>`; return }
+  const chips = CATS.map(c=>`<button data-cat="${c}" class="${page==="catalog"&&cat===c?'on':''}">${c}</button>`).join("");
+  $("#homeChips").innerHTML = $("#listChips").innerHTML = chips;
+  $("#listChips").hidden = $("#list .filters").hidden = !!q || page==="saved";
+  const opts = (key,label,cur) => `<select data-filter="${key}" aria-label="${label}"><option value="">${label}: barchasi</option>${[...new Set(movies.map(m=>String(m[key])))].sort().map(v=>`<option ${v===cur?'selected':''}>${esc(v)}</option>`).join("")}</select>`;
+  $("#list .filters").innerHTML = opts("genre","Janr",genre) + opts("year","Yil",year) + `<select data-filter="sort" aria-label="Saralash"><option value="">Saralash: yangilari</option><option value="imdb" ${sort==="imdb"?"selected":""}>IMDb reytingi</option><option value="views" ${sort==="views"?"selected":""}>Ko‘p ko‘rilgan</option></select>`;
+
+  if(home){
+    const rows = [["🕘 Siz ochgan kinolar",""],["🆕 Eng oxirgi qo‘shilgan","Yangi"],["🔥 Ommabop","Ommabop"],["⭐ IMDb 7+","IMDb"],["🎄 Yangi yil kinolari","Yangi yil"],["📺 Seriallar","Seriallar"],["🇮🇳 Hind kinolari","Hind"]];
+    const top10 = [...movies].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,10);
+    const topHtml = `<section class="top"><div class="head"><h2>TOP 10</h2></div><div class="row">${top10.map((m,i)=>card(m).replace(/(<button[^>]*>)/,`$1<span class="num">${i+1}</span>`)).join("")}</div></section>`;
+    const html = rows.map(([name,c])=>{
+      const items = c==="IMDb" ? movies.filter(m=>m.imdb>=7).sort((a,b)=>b.imdb-a.imdb) : c ? movies.filter(m=>m.cats?.includes(c)) : recent.map(find).filter(Boolean);
+      return items.length ? `<section><div class="head"><h2>${name}</h2>${c && c!=="IMDb"?`<button data-cat="${c}">Barchasi ›</button>`:""}</div><div class="row">${items.slice(0,20).map(card).join("")}</div></section>` : "";
+    });
+    html.splice(1,0,topHtml);
+    $("#rows").innerHTML = html.join("");
+    return;
+  }
+  let items = movies;
+  if(q) items = movies.filter(m=>m.title.toLowerCase().includes(q) || String(m.code)===q);
+  else if(page==="saved") items = movies.filter(m=>saved.includes(String(m.code)));
+  else items = movies.filter(m=>(!cat||m.cats?.includes(cat)) && (!genre||m.genre===genre) && (!year||String(m.year)===year));
+  if(page==="catalog" && !q && sort) items = [...items].sort((a,b)=>(b[sort]||0)-(a[sort]||0));
+  $("#list h2").textContent = q ? "Qidiruv natijalari" : page==="saved" ? "Saqlanganlar" : cat || "Katalog";
+  $("#list .grid").innerHTML = items.map(card).join("") || `<div class="empty">${page==="saved"&&!q?"Hali hech narsa saqlanmagan. Kinoni oching va «Saqlash»ni bosing.":"Hech narsa topilmadi.<br><br><button class=\"btn red\" data-request>Kino so‘rash</button>"}</div>`;
+}
+
+function openModal(code){
+  const m = find(code); if(!m) return;
+  opened = m;
+  recent = [String(m.code),...recent.filter(x=>x!==String(m.code))].slice(0,12); store("recent",recent);
+  const similar = movies.filter(x=>x!==m && x.genre===m.genre).slice(0,6);
+  const isSaved = saved.includes(String(m.code));
+  $(".sheet").innerHTML = `<div class="cover" style="${style(m)}"><button class="close" data-close aria-label="Yopish">×</button></div>
+    <div class="body"><h3>${esc(m.title)}</h3><p>${esc(m.year)} · ${esc(m.genre)} · Kod: ${esc(m.code)}${rating(m)}${m.desc?"<br><br>"+esc(m.desc):""}</p>
+    <div class="btns"><button class="btn red" data-watch="${esc(m.code)}">▶ Ko‘rish</button>
+    <button class="btn" data-save="${esc(m.code)}">${isSaved?"❤️ Saqlangan":"🤍 Saqlash"}</button><button class="btn" data-share="${esc(m.code)}" aria-label="Ulashish">📤</button></div></div>
+    ${similar.length?`<div class="head" style="--pad:20px"><h2>O‘xshash kinolar</h2></div><div class="row" style="--pad:20px;padding-bottom:24px">${similar.map(card).join("")}</div>`:""}`;
+  $(".sheet").scrollTop = 0;
+  $(".modal").hidden = false;
+  document.body.style.overflow = "hidden";
+  syncBack();
+}
+function closeModal(){
+  opened = null;
+  $(".modal").hidden = true;
+  document.body.style.overflow = "";
+  render();
+}
+function watch(code){
+  if(BOT==="SIZNING_BOTINGIZ") return alert("index.html ichida BOT nomini yozing");
+  const url = `https://t.me/${BOT}?start=${encodeURIComponent(code)}`;
+  tgLink(url); if(tg?.initData) tg.close();
+}
+
+document.addEventListener("click",e=>{
+  if(e.target===$(".modal")) return closeModal();
+  const b = e.target.closest("button"); if(!b) return;
+  const d = b.dataset;
+  if(tg?.isVersionAtLeast("6.1")) tg.HapticFeedback.impactOccurred("light");
+  if(d.open) openModal(d.open);
+  else if(d.watch) watch(d.watch);
+  else if("close" in d) closeModal();
+  else if("random" in d) movies.length && openModal(movies[Math.floor(Math.random()*movies.length)].code);
+  else if(d.share) tgLink(`https://t.me/share/url?url=${encodeURIComponent(`https://t.me/${BOT}?start=${d.share}`)}&text=${encodeURIComponent(find(d.share).title)}`);
+  else if("request" in d){ const q=$(".search").value; doc="contact"; go("info"); $("#topic").value="Kino so‘rash"; $("#msg").value=q }
+  else if(d.doc){ closeModal(); doc=d.doc; go("info") }
+  else if("send" in d){
+    const text = $("#msg").value.trim();
+    if(!text) return $("#msg").focus();
+    if(CONTACT==="ADMIN_USERNAME") return alert("index.html ichida CONTACT username'ini yozing");
+    tgLink(`https://t.me/${CONTACT}?text=${encodeURIComponent(`KinoZona | ${$("#topic").value}\n${text}`)}`);
+  }
+  else if(d.slide){ slide=+d.slide; hero(); autoplay() }
+  else if(d.save){
+    saved = saved.includes(d.save) ? saved.filter(x=>x!==d.save) : [...saved,d.save];
+    store("saved",saved);
+    openModal(d.save); render();
+  }
+  else if(d.page || d.cat){
+    go(d.page || "catalog", d.cat || "");
+  }
 });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal() });
+document.addEventListener("change",e=>{
+  const k = e.target.dataset.filter; if(!k) return;
+  if(k==="genre") genre=e.target.value; else if(k==="year") year=e.target.value; else sort=e.target.value; render();
+});
+$(".search").addEventListener("input",()=>{ render(); scrollTo(0,0) });
+addEventListener("scroll",()=>$("header").classList.toggle("solid",scrollY>30),{passive:true});
 
-function show() {
-  const q = $("q").value.trim().toLowerCase();
-  const list = films.filter(f =>
-    (genre === "Hammasi" || f.genre === genre) &&
-    (f.name.toLowerCase().includes(q) || String(f.code).includes(q)));
-  $("grid").innerHTML = "";
-  list.forEach(f => {
-    const b = document.createElement("button");
-    b.className = "film";
-    b.innerHTML = `<div class="poster" style="background:${f.color}">${f.icon}</div>${f.name}<small>${f.genre}, kod: ${f.code}</small>`;
-    b.onclick = () => {
-      const msg = `${f.name} (kod: ${f.code}). Video tez orada qo‘shiladi.`;
-      tg?.initData ? tg.showAlert(msg) : alert(msg);
-    };
-    $("grid").append(b);
-  });
-  $("empty").hidden = list.length > 0;
+$("footer").innerHTML = `<strong>KinoZona</strong> · 16+<div>${Object.entries(DOCS).map(([k,[t]])=>`<button data-doc="${k}">${t}</button>`).join("")}</div>© 2026 KinoZona`;
+$("nav").innerHTML = PAGES.map(([id,,n])=>`<button data-page="${id}">${n}</button>`).join("");
+$(".tabs").innerHTML = PAGES.map(([id,i,n])=>`<button data-page="${id}"><i>${i}</i>${n}</button>`).join("");
+for(let i=0;i<22;i++){
+  const s=document.createElement("span"); s.className="snow"; s.textContent="❄";
+  s.style.cssText=`left:${Math.random()*100}%;font-size:${6+Math.random()*10}px;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;
+  document.body.append(s);
 }
-$("q").oninput = show;
-show();
 
-// O‘z Telegram username'ingizni yozing (@ belgisisiz)
-const ADMIN = "asa_377";
-function route() {
-  const page = ["privacy", "rights", "about", "contact"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
-  ["home", "privacy", "rights", "about", "contact"].forEach(id => $(id).hidden = id !== page);
-  location.hash === "#catalog" ? $("catalog").scrollIntoView() : scrollTo(0, 0);
-}
-addEventListener("hashchange", route);
-route();
-$("write").onclick = () => {
-  const url = `https://t.me/${ADMIN}`;
-  tg?.initData ? tg.openTelegramLink(url) : open(url);
-};
-$("form").onsubmit = e => {
-  e.preventDefault();
-  const d = new FormData(e.target);
-  const msg = `Huquq egasi murojaati\nKim: ${d.get("who")}\nAloqa: ${d.get("contact")}\nKino: ${d.get("film")}\n${d.get("text")}`;
-  const url = `https://t.me/${ADMIN}?text=${encodeURIComponent(msg)}`;
-  tg?.initData ? tg.openTelegramLink(url) : open(url);
-};
+hero(); render(); autoplay();
+if(API) fetch(API).then(r=>{ if(!r.ok) throw 0; return r.json() })
+  .then(data=>{ movies=data; hero(); render() })
+  .catch(()=>console.warn("API ishlamadi, namuna ma'lumot ko'rsatilmoqda"));
 </script>
 </body>
 </html>
