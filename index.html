@@ -137,8 +137,7 @@ footer button{color:#d4d7e2;font-size:14px}
 /* ====== SOZLAMALAR ====== */
 const BOT = "SIZNING_BOTINGIZ";  // KinoZona botining aniq username'i, @ belgisisiz ("bot" bilan tugaydi)
 const CONTACT = "ADMIN_USERNAME"; // murojaatlar keladigan Telegram username, @ belgisisiz
-const API_BASE = "";             // GitHub Pages'da: bot serveri manzili, masalan "https://api.kinozona.uz/". Bot serverida bo'sh qoladi.
-const API = location.protocol.startsWith("http") ? API_BASE + "api/movies" : "";
+const API = location.protocol.startsWith("http") ? "api/movies" : ""; // bot.py bergan ro'yxat; fayl sifatida ochilsa namuna
 
 /* ====== NAMUNA MA'LUMOT ======
    API ham shu ko'rinishda massiv qaytarsin:
@@ -197,7 +196,7 @@ if(tg){
 }
 
 function art(m){
-  if(m.poster) return `background-image:url("${encodeURI(/^https?:/.test(m.poster)?m.poster:API_BASE+m.poster)}")`;
+  if(m.poster) return `background-image:url("${encodeURI(m.poster)}")`;
   const h = (Number(m.code)*67 || m.title.length*31) % 360;
   return `background-image:linear-gradient(155deg,hsl(${h} 65% 42%),hsl(${(h+60)%360} 55% 12%))`;
 }
